@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#062b52" />
+<title>Chiến binh lướt sóng – Chinh phục đại dương | GAP FILL</title>
+<style>
+  :root {
+    --navy: #062b52;
+    --deep: #041b36;
+    --blue: #0878c9;
+    --cyan: #31d7e8;
+    --aqua: #8af6ef;
+    --yellow: #ffdc57;
+    --orange: #ff8a3d;
+    --white: #f7fcff;
+    --ink: #123451;
+    --muted: #5f7890;
+    --green: #16b978;
+    --red: #f05a68;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    color: var(--white);
+    font-family: Inter, ui-rounded, "Arial Rounded MT Bold", system-ui, sans-serif;
+    background:
+      radial-gradient(circle at 12% 12%, rgba(49,215,232,.20), transparent 24rem),
+      radial-gradient(circle at 88% 18%, rgba(255,220,87,.13), transparent 20rem),
+      linear-gradient(160deg, #041b36 0%, #064574 48%, #0878a8 100%);
+    overflow-x: hidden;
+  }
+  body::before, body::after {
+    content: ""; position: fixed; pointer-events: none; z-index: 0; opacity: .18;
+    width: 42rem; height: 42rem; border: 2px solid #6df4ee; border-radius: 42% 58% 67% 33% / 44% 42% 58% 56%;
+    animation: drift 18s ease-in-out infinite alternate;
+  }
+  body::before { top: -28rem; left: -12rem; }
+  body::after { bottom: -31rem; right: -15rem; animation-delay: -8s; }
+  @keyframes drift { to { transform: rotate(28deg) translate(2rem, 1rem); border-radius: 58% 42% 34% 66% / 55% 60% 40% 45%; } }
+  button { font: inherit; }
+  .app { position: relative; z-index: 1; width: min(1120px, calc(100% - 28px)); margin: 0 auto; padding: 22px 0 42px; }
+  .topbar { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:18px; }
+  .brand { display:flex; align-items:center; gap:10px; font-weight:1000; letter-spacing:.08em; text-transform:uppercase; font-size:.78rem; color:#b8faff; }
+  .brand-mark { display:grid; place-items:center; width:40px; height:40px; border-radius:13px; color:var(--navy); background:linear-gradient(145deg,var(--yellow),#ff9d3e); box-shadow:0 5px 0 #b65a26; font-size:1.35rem; }
+  .top-tag { border:1px solid rgba(138,246,239,.35); padding:8px 12px; border-radius:999px; color:#c8fbff; font-size:.76rem; font-weight:800; letter-spacing:.08em; background:rgba(3,28,54,.35); }
+  .hero { text-align:center; margin: 8px auto 22px; max-width:900px; }
+  .hero-kicker { color:var(--yellow); font-weight:1000; letter-spacing:.2em; font-size:.75rem; text-transform:uppercase; }
+  h1 { margin:8px 0 5px; font-size:clamp(1.7rem, 4.8vw, 3.35rem); line-height:1.04; font-weight:1000; text-transform:uppercase; letter-spacing:-.035em; text-shadow:0 5px 0 rgba(0,0,0,.18); }
+  h1 span { color:var(--cyan); }
+  .hero-sub { color:#c8eefa; font-weight:650; margin:0; font-size:clamp(.84rem, 2vw, 1rem); }
+  .game-shell { background:rgba(235,250,255,.97); color:var(--ink); border:4px solid rgba(138,246,239,.55); border-radius:27px; overflow:hidden; box-shadow:0 18px 55px rgba(0,0,0,.28), 0 7px 0 rgba(1,17,38,.28); }
+  .game-head { padding:16px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; background:linear-gradient(100deg,#0b4777,#087fa9); color:#fff; }
+  .exercise-name { display:flex; align-items:center; gap:11px; }
+  .exercise-icon { display:grid; place-items:center; width:42px; height:42px; border-radius:14px; background:var(--yellow); color:#143a56; font-size:1.35rem; box-shadow:0 4px 0 #c88721; }
+  .exercise-name strong { display:block; font-size:1.2rem; letter-spacing:.1em; }
+  .exercise-name small { display:block; color:#bfefff; font-size:.75rem; margin-top:2px; font-weight:650; }
+  .stats { display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end; }
+  .stat { min-width:86px; padding:7px 11px; border-radius:12px; background:rgba(2,29,57,.38); border:1px solid rgba(255,255,255,.18); text-align:center; }
+  .stat small { display:block; color:#bdeefa; font-size:.62rem; text-transform:uppercase; letter-spacing:.1em; font-weight:900; }
+  .stat b { display:block; color:#fff; font-size:1.05rem; font-variant-numeric:tabular-nums; }
+  .progress-wrap { background:#d4edf3; height:9px; }
+  .progress-bar { height:100%; width:0%; background:linear-gradient(90deg,#23c8d4,#ffe15d); border-radius:0 9px 9px 0; transition:width .35s ease; }
+  .content { padding:clamp(16px, 3vw, 28px); }
+  .instruction { display:flex; align-items:center; gap:9px; margin-bottom:16px; color:#315b77; font-weight:800; font-size:.94rem; }
+  .instruction .pin { display:grid; place-items:center; width:27px; height:27px; border-radius:9px; background:#d9f9f5; }
+  .passage-card { position:relative; padding:clamp(17px, 3vw, 27px); border-radius:19px; border:2px solid #c8e6ed; background:linear-gradient(135deg,#fff 0%,#f0fbff 100%); box-shadow:inset 0 2px 0 #fff, 0 5px 0 #d5eaf0; }
+  .passage-label { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:13px; color:#5a8094; font-size:.67rem; font-weight:1000; letter-spacing:.14em; text-transform:uppercase; }
+  .passage-label span:last-child { color:#0b8eaa; letter-spacing:.04em; }
+  .passage { margin:0; color:#173c58; font-size:clamp(.98rem, 1.9vw, 1.14rem); line-height:2.12; font-weight:620; }
+  .passage .gap { display:inline-flex; align-items:center; justify-content:center; vertical-align:baseline; min-width:92px; min-height:31px; margin:0 3px; padding:1px 8px; border:2px dashed #63a8bd; border-radius:9px; background:#e4f8fb; color:#397087; font-weight:1000; white-space:nowrap; transition:all .2s ease; }
+  .passage .gap.active { border:2px solid #ffb72e; background:#fff4c8; color:#123e5b; box-shadow:0 0 0 4px rgba(255,199,65,.23); animation:pulseGap 1s ease-in-out infinite; }
+  .passage .gap.filled { min-width:0; border:2px solid #a6e5cf; background:#e0fff0; color:#087b55; animation:popIn .35s cubic-bezier(.2,1.5,.4,1); }
+  @keyframes pulseGap { 50% { box-shadow:0 0 0 7px rgba(255,199,65,.12); transform:translateY(-1px); } }
+  @keyframes popIn { 0% { transform:scale(.72); } 100% { transform:scale(1); } }
+  .current-hint { min-height:42px; margin:14px 0 0; padding:10px 13px; border-radius:12px; display:flex; gap:9px; align-items:center; background:#e6f7fb; color:#35677c; font-size:.83rem; font-weight:750; }
+  .current-hint strong { color:#087b9c; white-space:nowrap; }
+  .current-hint.error { background:#fff0ee; color:#a7444d; animation:hintIn .22s ease; }
+  .current-hint.good { background:#e5fff2; color:#087b55; }
+  @keyframes hintIn { from { transform:translateX(5px); } to { transform:translateX(0); } }
+  .word-area { margin-top:22px; }
+  .word-title { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:11px; }
+  .word-title h2 { margin:0; color:#124766; font-size:.93rem; letter-spacing:.12em; font-weight:1000; }
+  .word-title span { color:#6b8797; font-size:.72rem; font-weight:750; }
+  .word-box { display:grid; grid-template-columns:repeat(6, minmax(0,1fr)); gap:10px; }
+  .word-card { position:relative; min-height:54px; border:2px solid #c4e6ef; border-bottom-width:5px; border-radius:13px; background:#fff; color:#14506f; font-weight:1000; font-size:1rem; cursor:pointer; box-shadow:0 3px 0 rgba(8,86,125,.05); transition:transform .15s, border-color .15s, background .15s, opacity .2s; }
+  .word-card:hover:not(:disabled) { transform:translateY(-3px); border-color:#35cbd5; background:#edffff; }
+  .word-card:active:not(:disabled) { transform:translateY(1px); border-bottom-width:2px; }
+  .word-card:focus-visible, .main-btn:focus-visible, .secondary-btn:focus-visible { outline:4px solid #ffcd45; outline-offset:3px; }
+  .word-card:disabled { cursor:default; opacity:.23; filter:grayscale(.7); border-style:dashed; }
+  .word-card.shake { animation:shake .38s ease; border-color:#ef7580; background:#fff0f0; }
+  @keyframes shake { 0%,100% { transform:translateX(0); } 20%,60% { transform:translateX(-6px) rotate(-1deg); } 40%,80% { transform:translateX(6px) rotate(1deg); } }
+  .bottom-note { margin:12px 2px 0; color:#688397; font-size:.72rem; font-weight:650; text-align:center; }
+  .start-screen, .review-screen { padding:clamp(25px, 5vw, 52px) 20px; text-align:center; }
+  .start-emoji { font-size:clamp(3rem, 10vw, 5.3rem); filter:drop-shadow(0 7px 0 rgba(1,50,77,.12)); }
+  .start-screen h2, .review-screen h2 { margin:12px 0 8px; color:#104b70; font-size:clamp(1.55rem, 4vw, 2.4rem); font-weight:1000; text-transform:uppercase; }
+  .start-screen p, .review-screen p { max-width:650px; margin:0 auto 18px; color:#58788d; line-height:1.65; font-weight:650; }
+  .rule-row { display:flex; flex-wrap:wrap; justify-content:center; gap:8px; margin:18px auto 23px; }
+  .rule-pill { padding:8px 12px; border-radius:999px; background:#e3f7fb; color:#23617e; font-size:.76rem; font-weight:850; }
+  .main-btn { border:0; border-radius:15px; padding:15px 25px; color:#10364c; background:linear-gradient(135deg,#ffe56a,#ff9b40); box-shadow:0 6px 0 #c66c2d, 0 9px 18px rgba(25,76,94,.16); font-weight:1000; letter-spacing:.06em; text-transform:uppercase; cursor:pointer; transition:transform .15s, box-shadow .15s; }
+  .main-btn:hover { transform:translateY(-2px); box-shadow:0 8px 0 #c66c2d, 0 12px 20px rgba(25,76,94,.18); }
+  .main-btn:active { transform:translateY(4px); box-shadow:0 2px 0 #c66c2d; }
+  .review-grid { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); max-width:670px; gap:11px; margin:22px auto; }
+  .review-stat { padding:17px 10px; border-radius:16px; background:#e8f8fb; border:2px solid #c9eaf0; }
+  .review-stat span { display:block; color:#5f8295; font-size:.68rem; letter-spacing:.1em; font-weight:1000; text-transform:uppercase; }
+  .review-stat b { display:block; color:#075c85; font-size:clamp(1.55rem, 4vw, 2.2rem); margin-top:5px; font-variant-numeric:tabular-nums; }
+  .review-message { max-width:700px; margin:0 auto 22px !important; padding:16px; border-radius:15px; background:linear-gradient(120deg,#e3fff4,#e1f7ff); color:#17634f !important; border:1px solid #bdeedc; }
+  .review-actions { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; }
+  .secondary-btn { border:2px solid #b5dce7; border-radius:14px; padding:13px 18px; background:#fff; color:#22607c; font-weight:900; cursor:pointer; }
+  .hidden { display:none !important; }
+  .footer { text-align:center; color:#9ed9e6; margin-top:18px; font-size:.68rem; font-weight:800; letter-spacing:.08em; }
+  #effects { position:fixed; inset:0; pointer-events:none; z-index:20; overflow:hidden; }
+  .particle { position:absolute; width:9px; height:14px; border-radius:3px; opacity:1; animation:burst 900ms ease-out forwards; }
+  @keyframes burst { to { transform:translate(var(--dx),var(--dy)) rotate(700deg); opacity:0; } }
+  .fly-chip { position:fixed; z-index:30; display:grid; place-items:center; padding:5px 10px; border-radius:9px; background:#ffe36d; border:2px solid #f2a63c; color:#17435b; font-weight:1000; pointer-events:none; transition:transform .48s cubic-bezier(.2,.8,.2,1), opacity .48s; box-shadow:0 4px 10px #153c5540; }
+  .wave-deco { position:fixed; bottom:0; left:0; right:0; height:8px; z-index:0; background:repeating-linear-gradient(135deg,rgba(65,225,229,.65) 0 18px,rgba(8,111,160,.3) 18px 36px); }
+  @media (max-width:720px) {
+    .app { width:min(100% - 18px, 620px); padding-top:12px; }
+    .topbar { margin-bottom:13px; }
+    .top-tag { font-size:.62rem; padding:7px 9px; }
+    .game-head { align-items:flex-start; flex-direction:column; }
+    .stats { width:100%; justify-content:stretch; }
+    .stat { flex:1; min-width:0; }
+    .word-box { grid-template-columns:repeat(3, minmax(0,1fr)); gap:8px; }
+    .word-card { min-height:49px; }
+    .passage { line-height:2.35; }
+    .passage .gap { min-width:82px; }
+  }
+  @media (max-width:390px) {
+    .brand { font-size:.63rem; }
+    .brand-mark { width:34px; height:34px; }
+    .top-tag { max-width:126px; text-align:center; }
+    .review-grid { gap:6px; }
+    .review-stat { padding:13px 5px; }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    *, *::before, *::after { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wave-deco" aria-hidden="true"></div>
+<div id="effects" aria-hidden="true"></div>
+<main class="app">
+  <div class="topbar">
+    <div class="brand"><span class="brand-mark">🏄</span><span>OCEAN QUEST · ENGLISH MISSION</span></div>
+    <div class="top-tag">⚡ READY TO RIDE THE WAVES?</div>
+  </div>
+  <header class="hero">
+    <div class="hero-kicker">THE SURF WARRIOR CHALLENGE</div>
+    <h1>CHIẾN BINH LƯỚT SÓNG –<br><span>CHINH PHỤC ĐẠI DƯƠNG</span></h1>
+    <p class="hero-sub">Dũng cảm vượt sóng · Chinh phục 12 thử thách tiếng Anh</p>
+  </header>
+
+  <section class="game-shell" aria-label="English gap fill game">
+    <div class="game-head">
+      <div class="exercise-name">
+        <div class="exercise-icon">🌊</div>
+        <div><strong>GAP FILL</strong><small>Fill in the blanks. Use the words in the box.</small></div>
+      </div>
+      <div class="stats" id="gameStats">
+        <div class="stat"><small>TIME</small><b id="timer">00:00</b></div>
+        <div class="stat"><small>SCORE</small><b id="score">0</b></div>
+        <div class="stat"><small>PROGRESS</small><b id="progressText">0 / 12</b></div>
+      </div>
+    </div>
+    <div class="progress-wrap"><div class="progress-bar" id="progressBar"></div></div>
+
+    <section class="start-screen" id="startScreen">
+      <div class="start-emoji">🏄‍♂️🌊🏆</div>
+      <h2>Ready, Surf Warrior?</h2>
+      <p>Anna đã không bỏ cuộc trước thử thách đại dương. Hãy giúp cô ấy hoàn thành câu chuyện bằng cách chọn đúng 12 từ. Chọn sai cũng không sao — chiến binh phải thử lại cho đến khi chinh phục được con sóng!</p>
+      <div class="rule-row">
+        <span class="rule-pill">🎯 12 từ cần điền</span>
+        <span class="rule-pill">💥 Sai thì thử lại</span>
+        <span class="rule-pill">⭐ Đúng ngay lần đầu: điểm tối đa</span>
+        <span class="rule-pill">⏱️ Càng nhanh: thưởng càng cao</span>
+      </div>
+      <button class="main-btn" id="startBtn">BẮT ĐẦU CHINH PHỤC ⚡</button>
+    </section>
+
+    <section class="content hidden" id="playScreen">
+      <div class="instruction"><span class="pin">📌</span><span>Chọn một thẻ từ trong WORD BOX để điền vào chỗ trống đang phát sáng.</span></div>
+      <div class="passage-card">
+        <div class="passage-label"><span>📖 ANNA'S INSPIRING STORY</span><span id="gapCounter">GAP 1 OF 12</span></div>
+        <p class="passage" id="passage">
+          Anna is a surfer. She comes from the USA. She <u>learned</u> to surf when she was 4 years old. 15 years ago, she <span class="gap" data-gap="1">___(1)___</span> the silver medal in a surfing competition. She was very happy, but 10 years <span class="gap" data-gap="2">___(2)___</span> something terrible <span class="gap" data-gap="3">___(3)___</span>. A shark attacked her in the sea. She <span class="gap" data-gap="4">___(4)___</span> very brave and fought the shark, but the shark <span class="gap" data-gap="5">___(5)___</span> her leg. She <span class="gap" data-gap="6">___(6)___</span> surf any more. The doctors gave her a plastic leg, but it wasn't very good for surfing. Anna <span class="gap" data-gap="7">___(7)___</span> want to stop surfing. She <span class="gap" data-gap="8">___(8)___</span> her own leg that was perfect for surfing. A few years ago, she joined the Olympic games. This time, she won a gold medal. Anna is inspirational to me. She <span class="gap" data-gap="9">___(9)___</span> stop surfing because she loved it. She <span class="gap" data-gap="10">___(10)___</span> her own invention to help her continue surfing. <span class="gap" data-gap="11">___(11)___</span> year, she came to my school. She spoke to us about her story. <span class="gap" data-gap="12">___(12)___</span> I saw Anna on TV. She looked very happy. Do you think Anna is inspirational?
+        </p>
+      </div>
+      <div class="current-hint" id="feedback" role="status" aria-live="polite"><strong>🌟 SURF TIP</strong><span>Hãy chọn từ phù hợp nhất với câu chuyện của Anna!</span></div>
+      <div class="word-area">
+        <div class="word-title"><h2>🧩 WORD BOX</h2><span>12 WORD CARDS · CHỌN ĐỂ ĐIỀN</span></div>
+        <div class="word-box" id="wordBox">
+          <button class="word-card" data-word="ago" data-id="w1">ago</button>
+          <button class="word-card" data-word="won" data-id="w2">won</button>
+          <button class="word-card" data-word="was" data-id="w3">was</button>
+          <button class="word-card" data-word="happened" data-id="w4">happened</button>
+          <button class="word-card" data-word="ate" data-id="w5">ate</button>
+          <button class="word-card" data-word="couldn't" data-id="w6">couldn't</button>
+          <button class="word-card" data-word="created" data-id="w7">created</button>
+          <button class="word-card" data-word="didn't" data-id="w8">didn't</button>
+          <button class="word-card" data-word="didn't" data-id="w9">didn't</button>
+          <button class="word-card" data-word="yesterday" data-id="w10">yesterday</button>
+          <button class="word-card" data-word="last" data-id="w11">last</button>
+          <button class="word-card" data-word="invented" data-id="w12">invented</button>
+        </div>
+        <div class="bottom-note">💡 Mỗi chỗ trống chỉ nhận một từ. Chọn sai, thẻ sẽ quay về và bạn có thể thử lại!</div>
+      </div>
+    </section>
+
+    <section class="review-screen hidden" id="reviewScreen">
+      <div class="start-emoji" id="reviewEmoji">🏆🌊</div>
+      <h2>REVIEW – SURF WARRIOR!</h2>
+      <p id="reviewIntro">Bạn đã chinh phục tất cả thử thách!</p>
+      <div class="review-grid">
+        <div class="review-stat"><span>⭐ TOTAL SCORE</span><b id="finalScore">0</b></div>
+        <div class="review-stat"><span>⏱️ TIME</span><b id="finalTime">00:00</b></div>
+        <div class="review-stat"><span>🔁 WRONG TRIES</span><b id="finalErrors">0</b></div>
+      </div>
+      <p class="review-message" id="reviewMessage">Một chiến binh đại dương đích thực không bỏ cuộc trước con sóng lớn. Bạn đã làm được!</p>
+      <div class="review-actions"><button class="main-btn" id="replayBtn">CHƠI LẠI ⚡</button></div>
+    </section>
+  </section>
+  <div class="footer">KEEP RIDING · KEEP LEARNING · NEVER GIVE UP</div>
+</main>
+
+<script>
+(() => {
+  'use strict';
+
+  const answers = [
+    { gap: 1, word: 'won', hint: 'Cần một động từ quá khứ diễn tả việc giành được huy chương.' },
+    { gap: 2, word: 'ago', hint: 'Từ này đứng sau khoảng thời gian để nói về một mốc trong quá khứ.' },
+    { gap: 3, word: 'happened', hint: 'Cần một động từ quá khứ để kể điều đã xảy ra.' },
+    { gap: 4, word: 'was', hint: 'Chỗ trống cần dạng quá khứ của động từ “to be” với chủ ngữ “She”.' },
+    { gap: 5, word: 'ate', hint: 'Cần một động từ bất quy tắc ở thì quá khứ để kể hành động của con cá mập.' },
+    { gap: 6, word: "couldn't", hint: 'Cần một động từ khuyết thiếu phủ định, diễn tả việc Anna không thể lướt sóng nữa.' },
+    { gap: 7, word: "didn't", hint: 'Chỗ trống đứng trước “want”; hãy chọn trợ động từ phủ định ở quá khứ.' },
+    { gap: 8, word: 'invented', hint: 'Cần một động từ quá khứ nói về việc nghĩ ra một thiết kế mới cho chiếc chân.' },
+    { gap: 9, word: "didn't", hint: 'Câu này nói Anna không dừng lướt sóng; chú ý cấu trúc đứng trước động từ nguyên mẫu “stop”.' },
+    { gap: 10, word: 'created', hint: 'Cần một động từ quá khứ diễn tả việc làm ra thứ giúp Anna tiếp tục lướt sóng.' },
+    { gap: 11, word: 'last', display: 'Last', hint: 'Từ này đứng trước “year” để nói về năm trước đó; nhớ viết hoa đầu câu.' },
+    { gap: 12, word: 'yesterday', display: 'Yesterday', hint: 'Cần trạng từ chỉ ngày hôm qua ở đầu câu; nhớ viết hoa chữ cái đầu.' }
+  ];
+
+  const wordCards = Array.from(document.querySelectorAll('.word-card'));
+  const gapEls = Array.from(document.querySelectorAll('.gap'));
+  const startScreen = document.getElementById('startScreen');
+  const playScreen = document.getElementById('playScreen');
+  const reviewScreen = document.getElementById('reviewScreen');
+  const feedback = document.getElementById('feedback');
+  const timerEl = document.getElementById('timer');
+  const scoreEl = document.getElementById('score');
+  const progressText = document.getElementById('progressText');
+  const progressBar = document.getElementById('progressBar');
+  const gapCounter = document.getElementById('gapCounter');
+  const effects = document.getElementById('effects');
+
+  let current = 0;
+  let score = 0;
+  let totalErrors = 0;
+  let errorsForGap = 0;
+  let startTime = 0;
+  let timerInterval = null;
+  let finished = false;
+  let audioContext = null;
+
+  function getAudioContext() {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return null;
+    if (!audioContext) audioContext = new AudioCtx();
+    if (audioContext.state === 'suspended') audioContext.resume();
+    return audioContext;
+  }
+
+  function playTone(frequency, start, duration, type = 'sine', volume = 0.07) {
+    const ctx = getAudioContext();
+    if (!ctx) return;
+    const oscillator = ctx.createOscillator();
+    const gain = ctx.createGain();
+    oscillator.type = type;
+    oscillator.frequency.setValueAtTime(frequency, ctx.currentTime + start);
+    gain.gain.setValueAtTime(0.0001, ctx.currentTime + start);
+    gain.gain.exponentialRampToValueAtTime(volume, ctx.currentTime + start + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.0001, ctx.currentTime + start + duration);
+    oscillator.connect(gain);
+    gain.connect(ctx.destination);
+    oscillator.start(ctx.currentTime + start);
+    oscillator.stop(ctx.currentTime + start + duration + 0.03);
+  }
+
+  function playCheer() {
+    [[523.25,0],[659.25,.09],[783.99,.18],[1046.5,.29]].forEach(([f,t]) => playTone(f,t,.24,'triangle',.065));
+  }
+
+  function playOops() {
+    playTone(260,0,.13,'triangle',.055);
+    playTone(190,.12,.2,'triangle',.05);
+  }
+
+  function playFinish() {
+    [[523.25,0],[659.25,.12],[783.99,.24],[1046.5,.38],[783.99,.55],[1046.5,.68]].forEach(([f,t]) => playTone(f,t,.34,'triangle',.07));
+  }
+
+  function formatTime(seconds) {
+    const safe = Math.max(0, Math.floor(seconds));
+    return String(Math.floor(safe / 60)).padStart(2,'0') + ':' + String(safe % 60).padStart(2,'0');
+  }
+
+  function elapsedSeconds() {
+    return startTime ? (Date.now() - startTime) / 1000 : 0;
+  }
+
+  function updateTimer() {
+    timerEl.textContent = formatTime(elapsedSeconds());
+  }
+
+  function setFeedback(type, title, message) {
+    feedback.className = 'current-hint' + (type ? ' ' + type : '');
+    feedback.innerHTML = '<strong>' + title + '</strong><span>' + message + '</span>';
+  }
+
+  function updateProgress() {
+    const completed = current;
+    progressText.textContent = completed + ' / 12';
+    progressBar.style.width = (completed / 12 * 100) + '%';
+    if (current < 12) gapCounter.textContent = 'GAP ' + (current + 1) + ' OF 12';
+  }
+
+  function activateCurrentGap() {
+    gapEls.forEach((el, index) => {
+      el.classList.toggle('active', index === current && !el.classList.contains('filled'));
+    });
+    if (current < 12) {
+      gapCounter.textContent = 'GAP ' + (current + 1) + ' OF 12';
+      setFeedback('', '🌟 SURF TIP', 'Hãy chọn từ phù hợp nhất với câu chuyện của Anna!');
+    }
+  }
+
+  function createFlyEffect(card, gap, text) {
+    const from = card.getBoundingClientRect();
+    const to = gap.getBoundingClientRect();
+    const chip = document.createElement('div');
+    chip.className = 'fly-chip';
+    chip.textContent = text;
+    chip.style.left = from.left + 'px';
+    chip.style.top = from.top + 'px';
+    chip.style.width = from.width + 'px';
+    chip.style.height = from.height + 'px';
+    document.body.appendChild(chip);
+    requestAnimationFrame(() => {
+      chip.style.transform = 'translate(' + (to.left - from.left + (to.width - from.width) / 2) + 'px,' + (to.top - from.top + (to.height - from.height) / 2) + 'px) scale(.88)';
+      chip.style.opacity = '0';
+    });
+    window.setTimeout(() => chip.remove(), 540);
+  }
+
+  function burstConfetti() {
+    const colors = ['#ffdc57','#31d7e8','#ff8a3d','#38d99b','#ffffff','#a78bfa'];
+    const centerX = window.innerWidth * (0.25 + Math.random() * 0.5);
+    const centerY = window.innerHeight * (0.22 + Math.random() * 0.28);
+    for (let i = 0; i < 34; i++) {
+      const p = document.createElement('i');
+      p.className = 'particle';
+      p.style.left = centerX + 'px';
+      p.style.top = centerY + 'px';
+      p.style.background = colors[Math.floor(Math.random() * colors.length)];
+      p.style.setProperty('--dx', (Math.random() - .5) * 340 + 'px');
+      p.style.setProperty('--dy', (Math.random() - .5) * 300 + 90 + 'px');
+      p.style.animationDelay = Math.random() * 100 + 'ms';
+      effects.appendChild(p);
+      window.setTimeout(() => p.remove(), 1100);
+    }
+  }
+
+  function wrongAnswer(card) {
+    totalErrors++;
+    errorsForGap++;
+    card.classList.remove('shake');
+    void card.offsetWidth;
+    card.classList.add('shake');
+    playOops();
+    const item = answers[current];
+    setFeedback('error', '💦 OOPS! THỬ LẠI NÀO!', item.hint);
+    window.setTimeout(() => card.classList.remove('shake'), 430);
+  }
+
+  function chooseWord(card) {
+    if (finished || current >= 12 || card.disabled) return;
+    const item = answers[current];
+    const selected = card.dataset.word;
+    if (selected !== item.word) {
+      wrongAnswer(card);
+      return;
+    }
+
+    const gap = gapEls[current];
+    const shownWord = item.display || item.word;
+    createFlyEffect(card, gap, shownWord);
+    gap.textContent = shownWord;
+    gap.classList.remove('active');
+    gap.classList.add('filled');
+    card.disabled = true;
+    card.setAttribute('aria-label', card.dataset.word + ', used');
+
+    const earned = Math.max(25, 100 - errorsForGap * 20);
+    score += earned;
+    scoreEl.textContent = score;
+    current++;
+    errorsForGap = 0;
+    updateProgress();
+    playCheer();
+    burstConfetti();
+    const praise = ['Tuyệt vời! Một con sóng đã bị chinh phục!','Chính xác! Tiến lên, chiến binh!','Quá đỉnh! Bạn đang lướt rất tốt!','Nice one! Đại dương đang cổ vũ bạn!'];
+    setFeedback('good', '⚡ AWESOME!', praise[(current - 1) % praise.length] + ' +' + earned + ' điểm.');
+
+    if (current === 12) {
+      window.setTimeout(showReview, 650);
+    } else {
+      window.setTimeout(activateCurrentGap, 520);
+    }
+  }
+
+  function startGame() {
+    current = 0;
+    score = 0;
+    totalErrors = 0;
+    errorsForGap = 0;
+    finished = false;
+    startTime = Date.now();
+    wordCards.forEach((card, index) => {
+      card.disabled = false;
+      card.classList.remove('shake');
+      card.setAttribute('aria-label', card.dataset.word + ', word card ' + (index + 1));
+    });
+    gapEls.forEach((gap, index) => {
+      gap.textContent = '___(' + (index + 1) + ')___';
+      gap.classList.remove('filled','active');
+    });
+    scoreEl.textContent = '0';
+    timerEl.textContent = '00:00';
+    updateProgress();
+    startScreen.classList.add('hidden');
+    reviewScreen.classList.add('hidden');
+    playScreen.classList.remove('hidden');
+    activateCurrentGap();
+    clearInterval(timerInterval);
+    timerInterval = window.setInterval(updateTimer, 250);
+    getAudioContext();
+  }
+
+  function showReview() {
+    if (finished) return;
+    finished = true;
+    clearInterval(timerInterval);
+    updateTimer();
+    const elapsed = elapsedSeconds();
+    const speedBonus = Math.max(0, 300 - Math.floor(elapsed * 2));
+    const finalTotal = score + speedBonus;
+    document.getElementById('finalScore').textContent = finalTotal.toLocaleString('en-US');
+    document.getElementById('finalTime').textContent = formatTime(elapsed);
+    document.getElementById('finalErrors').textContent = totalErrors;
+
+    let message;
+    let intro;
+    let emoji;
+    if (totalErrors === 0 && elapsed < 90) {
+      emoji = '🏆🚀🌊';
+      intro = 'PERFECT RIDE! Bạn đã hoàn thành nhiệm vụ cực kỳ xuất sắc!';
+      message = 'Không một lần chệch hướng, tốc độ như tia chớp! Bạn chính là nhà vô địch đại dương — hãy giữ vững tinh thần dũng cảm và không bao giờ bỏ cuộc như Anna!';
+    } else if (totalErrors <= 3) {
+      emoji = '🥇🏄‍♂️🌟';
+      intro = 'GREAT JOB! Bạn đã vượt qua toàn bộ 12 thử thách!';
+      message = 'Những con sóng khó không thể ngăn cản bạn. Bạn đã kiên trì, tập trung và chinh phục đại dương như một chiến binh thực thụ. Tiếp tục tiến lên!';
+    } else {
+      emoji = '🌊🛡️🏄';
+      intro = 'MISSION COMPLETE! Bạn đã không bỏ cuộc!';
+      message = 'Một chiến binh mạnh mẽ không phải là người chưa từng mắc lỗi, mà là người luôn đứng dậy và thử lại. Bạn đã làm được điều đó — giống như Anna, hãy luôn dũng cảm theo đuổi điều mình yêu thích!';
+    }
+    document.getElementById('reviewEmoji').textContent = emoji;
+    document.getElementById('reviewIntro').textContent = intro;
+    document.getElementById('reviewMessage').textContent = message + ' Thưởng tốc độ: +' + speedBonus + ' điểm.';
+    playScreen.classList.add('hidden');
+    reviewScreen.classList.remove('hidden');
+    playFinish();
+    burstConfetti();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  wordCards.forEach(card => card.addEventListener('click', () => chooseWord(card)));
+  document.getElementById('startBtn').addEventListener('click', startGame);
+  document.getElementById('replayBtn').addEventListener('click', startGame);
+})();
+</script>
+</body>
+</html>
